@@ -1,0 +1,397 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beyond Horizons | Travel Beyond Imagination</title>
+    <meta name="description" content="Curated journeys to the most breathtaking corners of Europe.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        space: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        background: '#050816',
+                        accent1: '#4FD1FF',
+                        accent2: '#9F7AEA',
+                        accent3: '#00FFC6',
+                    },
+                    animation: {
+                        'marquee': 'marquee 30s linear infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.27/bundled/lenis.min.js"></script>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+
+    <style>
+        body {
+            background-color: #050816;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050816; }
+        ::-webkit-scrollbar-thumb { background: #9F7AEA; border-radius: 4px; }
+        
+        .glass-panel {
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .text-glow {
+            text-shadow: 0 0 20px rgba(79, 209, 255, 0.5);
+        }
+
+        .clip-text {
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+    </style>
+</head>
+<body class="antialiased font-sans selection:bg-accent2 selection:text-white">
+
+    <section id="hero" class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0 bg-background/40"></div>
+        <div id="hero-bg" class="absolute inset-0 z-[-1] scale-110">
+            <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=2500&auto=format&fit=crop" 
+                 alt="Hero Background" class="w-full h-full object-cover opacity-70">
+        </div>
+        
+        <div class="relative z-10 text-center px-4 max-w-6xl mx-auto flex flex-col items-center hero-content">
+            <h1 class="text-6xl md:text-8xl font-bold mb-6 font-space bg-gradient-to-r from-white via-gray-200 to-gray-500 clip-text leading-tight tracking-tighter">
+                Discover Places <br> That Feel Unreal
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-300 mb-10 max-w-2xl font-light">
+                Curated journeys to the most breathtaking corners of Europe.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-6">
+                <button class="px-8 py-4 rounded-full bg-accent1 text-background font-semibold hover:scale-105 transition-transform duration-300 shadow-[0_0_20px_rgba(79,209,255,0.4)]">
+                    Explore Destinations
+                </button>
+                <button class="px-8 py-4 rounded-full glass-panel hover:bg-white/10 transition-all duration-300">
+                    Start Your Journey
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 px-4 max-w-7xl mx-auto relative z-10">
+        <h2 class="text-4xl md:text-6xl font-bold mb-20 text-center font-space text-accent2 gs-reveal">Featured Destinations</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="glass-panel rounded-2xl p-4 h-[500px] flex flex-col group cursor-pointer js-tilt gs-reveal" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.2">
+                <div class="w-full h-[60%] rounded-xl overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1516483638261-f40af5a5a45c?q=80&w=800" alt="Italy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                </div>
+                <div class="mt-6 flex flex-col flex-grow">
+                    <h3 class="text-3xl font-bold mb-2 font-space text-white">Italy</h3>
+                    <p class="text-gray-400 text-sm mb-4">Море, история, архитектура и гастрономия.</p>
+                    <div class="mt-auto flex justify-between text-sm border-t border-white/10 pt-4">
+                        <span class="text-accent1">Best: May - Sep</span>
+                        <span class="text-accent3">Avg: $2,500</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-4 h-[500px] flex flex-col group cursor-pointer js-tilt gs-reveal delay-100" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.2">
+                <div class="w-full h-[60%] rounded-xl overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?q=80&w=800" alt="France" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                </div>
+                <div class="mt-6 flex flex-col flex-grow">
+                    <h3 class="text-3xl font-bold mb-2 font-space text-white">France</h3>
+                    <p class="text-gray-400 text-sm mb-4">Романтика, искусство и роскошный отдых.</p>
+                    <div class="mt-auto flex justify-between text-sm border-t border-white/10 pt-4">
+                        <span class="text-accent1">Best: Apr - Oct</span>
+                        <span class="text-accent3">Avg: $3,000</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-4 h-[500px] flex flex-col group cursor-pointer js-tilt gs-reveal delay-200" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.2">
+                <div class="w-full h-[60%] rounded-xl overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?q=80&w=800" alt="Scotland" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                </div>
+                <div class="mt-6 flex flex-col flex-grow">
+                    <h3 class="text-3xl font-bold mb-2 font-space text-white">Scotland</h3>
+                    <p class="text-gray-400 text-sm mb-4">Замки, туманные горы и невероятные пейзажи.</p>
+                    <div class="mt-auto flex justify-between text-sm border-t border-white/10 pt-4">
+                        <span class="text-accent1">Best: Jun - Aug</span>
+                        <span class="text-accent3">Avg: $2,200</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 border-y border-white/5 bg-gradient-to-b from-background to-[#0a0f26]">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-12 text-center">
+            <div class="gs-reveal flex flex-col items-center">
+                <div class="text-5xl md:text-6xl font-bold text-accent3 font-space mb-2 drop-shadow-[0_0_15px_rgba(0,255,198,0.4)]">
+                    <span class="counter" data-target="50000">0</span>+
+                </div>
+                <div class="text-gray-400 tracking-widest uppercase text-sm">Travelers</div>
+            </div>
+            <div class="gs-reveal flex flex-col items-center delay-100">
+                <div class="text-5xl md:text-6xl font-bold text-accent3 font-space mb-2 drop-shadow-[0_0_15px_rgba(0,255,198,0.4)]">
+                    <span class="counter" data-target="120">0</span>+
+                </div>
+                <div class="text-gray-400 tracking-widest uppercase text-sm">Destinations</div>
+            </div>
+            <div class="gs-reveal flex flex-col items-center delay-200">
+                <div class="text-5xl md:text-6xl font-bold text-accent3 font-space mb-2 drop-shadow-[0_0_15px_rgba(0,255,198,0.4)]">
+                    <span class="counter-float" data-target="4.9">0.0</span>/5
+                </div>
+                <div class="text-gray-400 tracking-widest uppercase text-sm">Rating</div>
+            </div>
+            <div class="gs-reveal flex flex-col items-center delay-300">
+                <div class="text-5xl md:text-6xl font-bold text-accent3 font-space mb-2 drop-shadow-[0_0_15px_rgba(0,255,198,0.4)]">
+                    <span class="counter" data-target="15">0</span>
+                </div>
+                <div class="text-gray-400 tracking-widest uppercase text-sm">Years Experience</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 overflow-hidden bg-background">
+        <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 text-white font-space gs-reveal">Traveler Stories</h2>
+        
+        <div class="relative w-full overflow-hidden">
+            <div class="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-background to-transparent z-10"></div>
+            <div class="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-background to-transparent z-10"></div>
+            
+            <div class="flex w-[200%] animate-marquee gap-6">
+                <script>
+                    const reviews = [
+                        { name: "Alex P.", country: "USA", text: "Truly a cinematic experience. Scotland changed my life.", rating: "★★★★★" },
+                        { name: "Maria S.", country: "Spain", text: "Impeccable curation. Every hotel in Italy was a masterpiece.", rating: "★★★★★" },
+                        { name: "John D.", country: "UK", text: "Beyond Horizons makes travel effortless and highly luxurious.", rating: "★★★★★" },
+                        { name: "Elena V.", country: "Germany", text: "The attention to detail in our French Riviera tour was outstanding.", rating: "★★★★★" },
+                        { name: "Chris T.", country: "Canada", text: "I've never felt so immersed in a culture before.", rating: "★★★★★" },
+                        { name: "Sophie L.", country: "France", text: "A premium service that actually delivers on its promises.", rating: "★★★★★" }
+                    ];
+                    
+                    const createCard = (r) => `
+                        <div class="w-[400px] shrink-0 glass-panel p-8 rounded-2xl cursor-grab active:cursor-grabbing">
+                            <div class="text-accent1 mb-4 text-xl">${r.rating}</div>
+                            <p class="text-gray-300 text-lg mb-8 leading-relaxed italic">"${r.text}"</p>
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-accent1 to-accent2 shadow-[0_0_15px_rgba(79,209,255,0.5)]"></div>
+                                <div>
+                                    <h4 class="font-bold text-white">${r.name}</h4>
+                                    <span class="text-sm text-gray-500">${r.country}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    document.write([...reviews, ...reviews].map(createCard).join(''));
+                </script>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 max-w-7xl mx-auto px-4 border-t border-white/5">
+        <h2 class="text-4xl md:text-5xl font-bold mb-16 font-space gs-reveal">Travel Guides for Beginners</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+            <div class="group cursor-pointer gs-reveal">
+                <div class="overflow-hidden rounded-2xl mb-6 relative h-72">
+                    <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=600" alt="Guide 1" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 group-hover:opacity-80">
+                </div>
+                <h3 class="text-2xl font-bold mb-3 group-hover:text-accent1 transition-colors">Prepare For Your First Trip</h3>
+                <p class="text-gray-400 mb-4 line-clamp-2">Essential tips to make your first international journey smooth and unforgettable.</p>
+                <div class="flex items-center text-accent3 gap-2 opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
+                    <span class="font-semibold">Read More</span> 
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </div>
+            </div>
+            <div class="group cursor-pointer gs-reveal delay-100">
+                <div class="overflow-hidden rounded-2xl mb-6 relative h-72">
+                    <img src="https://images.unsplash.com/photo-1512453979436-5a50ce8c8d11?q=80&w=600" alt="Guide 2" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 group-hover:opacity-80">
+                </div>
+                <h3 class="text-2xl font-bold mb-3 group-hover:text-accent1 transition-colors">Travel Safety Essentials</h3>
+                <p class="text-gray-400 mb-4 line-clamp-2">How to keep your belongings and yourself safe while exploring new countries.</p>
+                <div class="flex items-center text-accent3 gap-2 opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
+                    <span class="font-semibold">Read More</span> 
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </div>
+            </div>
+            <div class="group cursor-pointer gs-reveal delay-200">
+                <div class="overflow-hidden rounded-2xl mb-6 relative h-72">
+                    <img src="https://images.unsplash.com/photo-1553531384-cc64ac80f931?q=80&w=600" alt="Guide 3" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 group-hover:opacity-80">
+                </div>
+                <h3 class="text-2xl font-bold mb-3 group-hover:text-accent1 transition-colors">Packing Like A Pro</h3>
+                <p class="text-gray-400 mb-4 line-clamp-2">Master the art of minimalism and pack everything you need in a single carry-on.</p>
+                <div class="flex items-center text-accent3 gap-2 opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
+                    <span class="font-semibold">Read More</span> 
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-accent2/5 blur-[100px] rounded-full z-0 pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 text-center relative z-10">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 font-space gs-reveal">Useful Services</h2>
+            <div class="flex flex-wrap justify-center gap-6">
+                <a href="https://maps.google.com" target="_blank" class="flex items-center gap-3 px-8 py-4 rounded-xl glass-panel hover:border-accent1 hover:shadow-[0_0_20px_rgba(79,209,255,0.3)] transition-all duration-300 gs-reveal">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#9F7AEA" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span class="font-semibold">Google Maps</span>
+                </a>
+                <a href="https://booking.com" target="_blank" class="flex items-center gap-3 px-8 py-4 rounded-xl glass-panel hover:border-accent1 hover:shadow-[0_0_20px_rgba(79,209,255,0.3)] transition-all duration-300 gs-reveal delay-100">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#9F7AEA" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                    <span class="font-semibold">Booking.com</span>
+                </a>
+                <a href="https://skyscanner.net" target="_blank" class="flex items-center gap-3 px-8 py-4 rounded-xl glass-panel hover:border-accent1 hover:shadow-[0_0_20px_rgba(79,209,255,0.3)] transition-all duration-300 gs-reveal delay-200">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#9F7AEA" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    <span class="font-semibold">Skyscanner</span>
+                </a>
+                <a href="https://rome2rio.com" target="_blank" class="flex items-center gap-3 px-8 py-4 rounded-xl glass-panel hover:border-accent1 hover:shadow-[0_0_20px_rgba(79,209,255,0.3)] transition-all duration-300 gs-reveal delay-300">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#9F7AEA" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                    <span class="font-semibold">Rome2Rio</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-16 border-t border-white/10 text-center flex flex-col items-center bg-[#03050d] relative overflow-hidden">
+        <h2 class="text-3xl font-space font-bold mb-8 text-white">Beyond Horizons</h2>
+        <div class="flex gap-8 mb-10">
+            <a href="#" class="text-gray-400 hover:text-accent1 hover:scale-125 transition-all duration-300"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+            <a href="#" class="text-gray-400 hover:text-accent1 hover:scale-125 transition-all duration-300"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg></a>
+            <a href="#" class="text-gray-400 hover:text-accent1 hover:scale-125 transition-all duration-300"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg></a>
+        </div>
+        <p class="text-gray-600 text-sm tracking-wide">© 2026 Beyond Horizons. Premium Digital Experience.</p>
+    </footer>
+
+    <script>
+        // Smooth Scroll (Lenis)
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            direction: 'vertical',
+            gestureDirection: 'vertical',
+            smooth: true,
+            mouseMultiplier: 1,
+            smoothTouch: false,
+            touchMultiplier: 2,
+            infinite: false,
+        })
+
+        function raf(time) {
+            lenis.raf(time)
+            requestAnimationFrame(raf)
+        }
+        requestAnimationFrame(raf)
+
+        // GSAP ScrollTrigger Init
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero Parallax
+        gsap.to("#hero-bg", {
+            y: "30%",
+            ease: "none",
+            scrollTrigger: {
+                trigger: "#hero",
+                start: "top top",
+                end: "bottom top",
+                scrub: true
+            }
+        });
+
+        gsap.fromTo(".hero-content", 
+            { opacity: 0, y: 50 }, 
+            { opacity: 1, y: 0, duration: 1.5, ease: "power4.out" }
+        );
+
+        // Scroll Reveals
+        const revealElements = document.querySelectorAll(".gs-reveal");
+        revealElements.forEach((elem) => {
+            gsap.fromTo(elem, 
+                { autoAlpha: 0, y: 40 }, 
+                { 
+                    autoAlpha: 1, 
+                    y: 0, 
+                    duration: 1, 
+                    ease: "power3.out",
+                    scrollTrigger: {
+                        trigger: elem,
+                        start: "top 85%",
+                        toggleActions: "play none none reverse"
+                    }
+                }
+            );
+        });
+
+        // Counters Animation
+        const runCounters = () => {
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                let count = 0;
+                const updateCount = () => {
+                    const inc = target / 100;
+                    if(count < target) {
+                        count += inc;
+                        counter.innerText = Math.ceil(count).toLocaleString();
+                        setTimeout(updateCount, 20);
+                    } else {
+                        counter.innerText = target.toLocaleString();
+                    }
+                }
+                updateCount();
+            });
+
+            const floatCounters = document.querySelectorAll('.counter-float');
+            floatCounters.forEach(counter => {
+                const target = parseFloat(counter.getAttribute('data-target'));
+                let count = 0.0;
+                const updateCount = () => {
+                    const inc = target / 50;
+                    if(count < target) {
+                        count += inc;
+                        counter.innerText = count.toFixed(1);
+                        setTimeout(updateCount, 30);
+                    } else {
+                        counter.innerText = target.toFixed(1);
+                    }
+                }
+                updateCount();
+            });
+        };
+
+        ScrollTrigger.create({
+            trigger: ".counter",
+            start: "top 80%",
+            once: true,
+            onEnter: runCounters
+        });
+    </script>
+</body>
+</html>
+
+```
